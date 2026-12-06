@@ -30,12 +30,13 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:clip}
 body{
 font-family:'DM Sans',sans-serif;
 background:var(--bg);
 color:var(--text);
-overflow-x:hidden;
+overflow-x:clip;
+padding-top:75px;
 }
 button,input{font:inherit}
 button{cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -470,6 +471,20 @@ color: #8ce6ff;
 font-size: 15px;
 }
 
+.min-order-badge {
+display: inline-flex;
+align-items: center;
+gap: 6px;
+margin-top: 8px;
+padding: 5px 10px;
+border-radius: 8px;
+background: rgba(69, 214, 160, 0.12);
+border: 1px solid rgba(69, 214, 160, 0.28);
+color: #8bf2ca;
+font-size: 11px;
+font-weight: 600;
+}
+
 /* QRIS Section */
 .qris-display-area {
 text-align: center;
@@ -609,21 +624,25 @@ background: linear-gradient(135deg, rgba(64, 234, 126, 0.78) 0%, rgba(28, 184, 8
 box-shadow: var(--glass-specular-top), 0 14px 30px rgba(37, 211, 102, 0.5);
 }
 
-/* HEADER */
+/* HEADER (FIXED FOLLOW SCROLL) */
 
 header{
-position:sticky;
+position:fixed;
 top:0;
+left:0;
+right:0;
+width:100%;
 z-index:100;
-background:rgba(8,13,25,.76);
-backdrop-filter:blur(22px) saturate(160%);
--webkit-backdrop-filter:blur(22px) saturate(160%);
-border-bottom:1px solid transparent;
-transition:.3s;
+background:rgba(8,13,25,.84);
+backdrop-filter:blur(22px) saturate(165%);
+-webkit-backdrop-filter:blur(22px) saturate(165%);
+border-bottom:1px solid rgba(142,177,226,.08);
+transition:background .3s, border-color .3s, box-shadow .3s;
 }
 header.scrolled{
+background:rgba(8,13,25,.95);
 border-color:var(--border);
-box-shadow:0 8px 30px #0004;
+box-shadow:0 8px 30px rgba(0,0,0,.45);
 }
 .navbar{
 max-width:1200px;
@@ -707,11 +726,55 @@ transition:.25s;
 border-color:var(--blue);
 }
 
+/* FLOATING QUICK CART SHORTCUT (BOTTOM-LEFT ON SCROLL) */
+.floating-cart-btn {
+position: fixed;
+left: 20px;
+bottom: 22px;
+z-index: 150;
+display: inline-flex;
+align-items: center;
+gap: 10px;
+padding: 12px 16px;
+border-radius: 16px;
+background: linear-gradient(135deg, rgba(22, 42, 74, 0.9), rgba(11, 22, 42, 0.94));
+backdrop-filter: var(--glass-blur);
+-webkit-backdrop-filter: var(--glass-blur);
+border: 1px solid rgba(130, 192, 255, 0.42);
+box-shadow: var(--glass-specular-top), 0 12px 32px rgba(0, 0, 0, 0.55);
+color: #ffffff;
+font-size: 12px;
+font-weight: 700;
+opacity: 0;
+visibility: hidden;
+transform: translateY(16px);
+transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.floating-cart-btn.visible {
+opacity: 1;
+visibility: visible;
+transform: translateY(0);
+}
+.floating-cart-btn:hover {
+border-color: rgba(168, 218, 255, 0.8);
+transform: translateY(-2px);
+box-shadow: var(--glass-specular-top), 0 16px 38px rgba(56, 132, 245, 0.4);
+}
+.floating-cart-badge {
+background: linear-gradient(135deg, #6db5ff, #2a78eb);
+color: #fff;
+font-size: 11px;
+font-weight: 800;
+padding: 2px 8px;
+border-radius: 20px;
+border: 1px solid rgba(255,255,255,0.45);
+}
+
 /* HERO */
 
 .hero{
 max-width:1200px;
-padding:85px 22px 75px;
+padding:65px 22px 75px;
 margin:auto;
 display:grid;
 grid-template-columns:1.1fr .9fr;
@@ -920,7 +983,7 @@ box-shadow:0 0 0 3px #68a9ff14;
 .search-box input::placeholder{color:#70809b}
 .result-label{color:var(--muted);font-size:12px;align-self:center}
 
-/* Liquid Glass Filter Pills (Fixed Flexbox Shrinking Bug) */
+/* Liquid Glass Filter Pills */
 .filters{
 display:flex;gap:10px;overflow-x:auto;
 padding:2px 2px 18px;scrollbar-width:none;
@@ -1106,7 +1169,7 @@ color:var(--muted);font-size:11px;
 margin-top:10px;line-height:1.7;
 }
 
-/* Liquid Glass Footer Buttons (Cleaned Redundant CSS) */
+/* Liquid Glass Footer Buttons */
 .footer-links {
 display: flex;
 flex-direction: column;
@@ -1263,8 +1326,7 @@ border:1px solid rgba(164, 204, 255, 0.24);
 background:linear-gradient(135deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0.04));
 backdrop-filter:blur(10px);
 box-shadow:var(--glass-specular-soft);
-color:white;border-radius:8px;
-transition:.2s;
+color:white;border-radius:8px;transition:.2s;
 }
 .quantity-control button:hover{
 border-color:var(--blue);
@@ -1286,8 +1348,20 @@ border-color:rgba(255, 104, 124, 0.55);
 .cart-footer{
 padding:22px;border-top:1px solid var(--border);background:#0b1423;
 }
-.subtotal{display:flex;justify-content:space-between;margin-bottom:17px;font-size:13px}
+.subtotal{display:flex;justify-content:space-between;margin-bottom:8px;font-size:13px}
 .subtotal strong{color:#a9d2ff;font-size:16px}
+.min-order-note{
+font-size:11px;
+color:var(--muted);
+margin-bottom:14px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+.min-order-note span:last-child{
+color:var(--success);
+font-weight:700;
+}
 
 /* Liquid Glass Checkout & Modal Add Buttons */
 .checkout-btn{
@@ -1398,6 +1472,7 @@ to{opacity:1;transform:translateX(0)}
 .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
 }
 @media(max-width:700px){
+body{padding-top:66px}
 .navbar{height:66px}
 .nav-links{
 display:none;position:absolute;top:66px;left:0;
@@ -1407,7 +1482,7 @@ flex-direction:column;align-items:flex-start;gap:20px;
 }
 .nav-links.open{display:flex}
 .mobile-menu{display:grid}
-.hero{grid-template-columns:1fr;padding-top:60px;gap:45px}
+.hero{grid-template-columns:1fr;padding-top:45px;gap:45px}
 .hero h1{font-size:48px}
 .hero-image-wrap{max-width:520px;margin:auto;width:100%}
 .hero-card{left:10px;max-width:calc(100% - 20px)}
@@ -1423,6 +1498,7 @@ flex-direction:column;align-items:flex-start;gap:20px;
 .trust-box{padding:25px;flex-direction:column;align-items:flex-start}
 .trust-box h2{font-size:23px}
 .footer-links{width:100%;max-width:none}
+.floating-cart-btn{left:14px;bottom:16px;padding:10px 14px}
 }
 @media(max-width:380px){
 .hero h1{font-size:41px}
@@ -1510,12 +1586,15 @@ transition-duration:.01ms!important;
                 <span>Total Pembayaran:</span>
                 <strong id="checkoutModalTotal">Rp0</strong>
             </div>
+            <div class="min-order-badge">
+                ✓ Memenuhi minimal transaksi QRIS (Rp1.000)
+            </div>
         </div>
 
         <div class="qris-display-area">
             <p>Silakan scan QRIS di bawah ini menggunakan aplikasi M-Banking atau E-Wallet (GoPay, DANA, OVO, BCA, dll):</p>
             
-            <!-- Plakat QRIS dengan Nama Toko/Bos & QRIS Utuh -->
+            <!-- Plakat QRIS dengan Nama Toko & QRIS Utuh -->
             <div class="qris-plaque-card">
                 <div class="qris-merchant-info">
                     <div class="qris-merchant-title">STWEAK STORE</div>
@@ -1568,6 +1647,12 @@ Stweak<span class="verified-badge" title="Verified Official Store"><svg viewBox=
 
 </nav>
 </header>
+
+<!-- FLOATING CART BUTTON (FOLLOWS SCROLL AT BOTTOM-LEFT) -->
+<button class="floating-cart-btn lg-sheen" id="floatingCartBtn" onclick="openCart()" aria-label="Buka Keranjang">
+    <span>🛒 Keranjang</span>
+    <span class="floating-cart-badge" id="floatingCartCount">0</span>
+</button>
 
 <section class="hero" id="home">
 <div class="hero-content">
@@ -1629,7 +1714,7 @@ alt="Stweak Digital Store">
 <h2>Jelajahi Produk</h2>
 <p>Temukan produk yang kamu cari di katalog Stweak.</p>
 </div>
-<div class="product-total"><span id="totalProducts">16</span> Produk tersedia</div>
+<div class="product-total"><span id="totalProducts">17</span> Produk tersedia</div>
 </div>
 
 <div class="catalog-tools">
@@ -1637,7 +1722,7 @@ alt="Stweak Digital Store">
 <span>⌕</span>
 <input type="search" id="searchInput" placeholder="Cari nama produk...">
 </div>
-<div class="result-label" id="resultLabel">Menampilkan 16 produk</div>
+<div class="result-label" id="resultLabel">Menampilkan 17 produk</div>
 </div>
 
 <div class="filters">
@@ -1723,6 +1808,10 @@ Tingkatkan Pengalaman Terbaik Mu Disini.
 <span>Total Pembayaran</span>
 <strong id="cartSubtotal">Rp0</strong>
 </div>
+<div class="min-order-note">
+<span>Minimal Transaksi QRIS</span>
+<span>Rp1.000</span>
+</div>
 <button class="checkout-btn lg-sheen" onclick="checkout()">Lanjut ke Pembayaran QRIS ↗</button>
 </div>
 </aside>
@@ -1755,6 +1844,7 @@ Tambahkan ke Keranjang +
 
 const STORE_NAME = "Stweak";
 const WHATSAPP_NUMBER = "6283163464229";
+const MIN_CHECKOUT_AMOUNT = 1000;
 
 // Link URL gambar QRIS
 const QRIS_IMAGE_URL = "https://cdn.rapidfile.cc/6AlE9viGW0/1796536017572.jpg";
@@ -1960,7 +2050,7 @@ badge:"PERMANEN",
 category:"premium",
 description:defaultFeatureDescription
 },
-  {
+{
 id:17,
 name:"RDEV PRO ",
 price:50000,
@@ -2116,6 +2206,10 @@ count.classList.remove("pop");
 void count.offsetWidth;
 count.classList.add("pop");
 
+const floatingCount = document.getElementById("floatingCartCount");
+if(floatingCount) floatingCount.textContent = totalQuantity;
+updateFloatingCartVisibility();
+
 document.getElementById("cartSubtotal").textContent=formatRupiah(totalPrice);
 
 if(cart.length===0){
@@ -2184,6 +2278,12 @@ document.body.style.overflow="";
 function checkout(){
 if(cart.length===0){
 showToast("Keranjang masih kosong");
+return;
+}
+
+const totalAmount = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+if(totalAmount < MIN_CHECKOUT_AMOUNT){
+showToast("Minimal transaksi adalah " + formatRupiah(MIN_CHECKOUT_AMOUNT));
 return;
 }
 
@@ -2286,10 +2386,19 @@ document.getElementById("navLinks").classList.remove("open");
 });
 });
 
-/* HEADER SCROLL */
+/* HEADER & FLOATING CART SCROLL HANDLER */
+
+function updateFloatingCartVisibility(){
+const floatingBtn = document.getElementById("floatingCartBtn");
+if(!floatingBtn) return;
+const hasItems = cart.length > 0;
+const isScrolledDown = window.scrollY > 240;
+floatingBtn.classList.toggle("visible", hasItems || isScrolledDown);
+}
 
 window.addEventListener("scroll",()=>{
 document.getElementById("header").classList.toggle("scrolled",window.scrollY>20);
+updateFloatingCartVisibility();
 });
 
 /* PRELOADER & POPUP HANDLER */
