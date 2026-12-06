@@ -7,6 +7,7 @@
 <title>Stweak — Store</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <style>
@@ -29,7 +30,7 @@
 }
 
 *{margin:0;padding:0;box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
+html{scroll-behavior:smooth;scroll-padding-top:90px;overflow-x:hidden}
 body{
 font-family:'DM Sans',sans-serif;
 background:var(--bg);
@@ -93,8 +94,8 @@ left: 145%;
 }
 
 .lg-sheen:active {
-transform: scale(0.96) !important;
-transition: transform 0.12s ease !important;
+transform: scale(0.96);
+transition: transform 0.12s ease;
 }
 
 /* =========================================
@@ -308,7 +309,6 @@ line-height: 1.7;
 margin-bottom: 24px;
 }
 
-/* Liquid Glass Emerald Button */
 .wa-popup-btn {
 display: flex;
 align-items: center;
@@ -356,6 +356,259 @@ background: rgba(255, 255, 255, 0.1);
 border-color: rgba(255, 255, 255, 0.2);
 }
 
+/* =========================================
+   CHECKOUT & QRIS PAYMENT MODAL
+   ========================================= */
+.checkout-modal-overlay {
+position: fixed;
+inset: 0;
+z-index: 600;
+background: rgba(4, 8, 18, 0.82);
+backdrop-filter: blur(12px);
+-webkit-backdrop-filter: blur(12px);
+display: grid;
+place-items: center;
+padding: 16px;
+opacity: 0;
+visibility: hidden;
+transition: all 0.35s ease;
+}
+
+.checkout-modal-overlay.active {
+opacity: 1;
+visibility: visible;
+}
+
+.checkout-modal-box {
+background: linear-gradient(155deg, rgba(22, 38, 64, 0.94), rgba(11, 20, 36, 0.98));
+backdrop-filter: blur(24px) saturate(180%);
+-webkit-backdrop-filter: blur(24px) saturate(180%);
+border: 1px solid rgba(135, 192, 255, 0.3);
+border-radius: 26px;
+width: min(480px, 100%);
+max-height: 94vh;
+overflow-y: auto;
+padding: 26px 22px;
+position: relative;
+box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.25), 0 30px 80px rgba(0, 0, 0, 0.75);
+transform: translateY(20px) scale(0.95);
+transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.checkout-modal-overlay.active .checkout-modal-box {
+transform: translateY(0) scale(1);
+}
+
+.checkout-modal-header {
+display: flex;
+align-items: center;
+justify-content: space-between;
+margin-bottom: 16px;
+padding-bottom: 12px;
+border-bottom: 1px solid var(--border);
+}
+
+.checkout-modal-header h3 {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 19px;
+letter-spacing: -0.5px;
+color: white;
+}
+
+.checkout-summary-box {
+background: rgba(10, 18, 34, 0.65);
+border: 1px solid rgba(104, 169, 255, 0.2);
+border-radius: 16px;
+padding: 14px;
+margin-bottom: 18px;
+}
+
+.checkout-summary-box h4 {
+font-size: 12px;
+color: var(--blue);
+margin-bottom: 8px;
+text-transform: uppercase;
+letter-spacing: 0.8px;
+}
+
+.checkout-item-list {
+list-style: none;
+font-size: 12px;
+color: var(--muted);
+margin-bottom: 10px;
+max-height: 110px;
+overflow-y: auto;
+padding-right: 4px;
+}
+
+.checkout-item-list li {
+display: flex;
+justify-content: space-between;
+gap: 10px;
+margin-bottom: 5px;
+padding-bottom: 5px;
+border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.checkout-item-list li span:first-child {
+color: #f4f7ff;
+font-weight: 500;
+}
+
+.checkout-total-row {
+display: flex;
+justify-content: space-between;
+align-items: center;
+padding-top: 6px;
+border-top: 1px solid rgba(104, 169, 255, 0.3);
+font-size: 13px;
+font-weight: 700;
+}
+
+.checkout-total-row strong {
+color: #8ce6ff;
+font-size: 15px;
+}
+
+/* QRIS Section */
+.qris-display-area {
+text-align: center;
+margin-bottom: 18px;
+}
+
+.qris-display-area > p {
+font-size: 11.5px;
+color: var(--muted);
+margin-bottom: 12px;
+line-height: 1.5;
+}
+
+.qris-plaque-card {
+background: linear-gradient(145deg, #182844, #0f1c32);
+border: 2px solid rgba(104, 169, 255, 0.38);
+border-radius: 20px;
+padding: 18px 14px 16px;
+box-shadow: 0 15px 40px rgba(0, 0, 0, 0.5);
+margin-bottom: 12px;
+position: relative;
+overflow: hidden;
+}
+
+.qris-merchant-info {
+margin-bottom: 12px;
+text-align: center;
+}
+
+.qris-merchant-title {
+font-family: 'Space Grotesk', sans-serif;
+font-size: 17px;
+font-weight: 700;
+color: #ffffff;
+letter-spacing: 0.5px;
+margin-bottom: 3px;
+}
+
+.qris-nmid {
+font-size: 11px;
+color: var(--muted);
+font-family: monospace;
+letter-spacing: 0.5px;
+}
+
+.qris-nmid span {
+color: #a9d2ff;
+font-weight: 600;
+}
+
+.qris-full-image-wrapper {
+width: 100%;
+max-width: 270px;
+margin: 0 auto;
+background: #ffffff;
+border-radius: 14px;
+padding: 8px;
+border: 1px solid rgba(104, 169, 255, 0.5);
+box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+display: grid;
+place-items: center;
+}
+
+.qris-full-image-wrapper img {
+width: 100%;
+height: auto;
+max-height: 320px;
+object-fit: contain;
+display: block;
+border-radius: 6px;
+}
+
+.qris-note {
+font-size: 11px;
+color: #ffb703;
+background: rgba(255, 183, 3, 0.1);
+border: 1px solid rgba(255, 183, 3, 0.25);
+padding: 10px 14px;
+border-radius: 12px;
+margin-top: 12px;
+text-align: left;
+line-height: 1.5;
+}
+
+.checkout-action-buttons {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+.btn-download-qris {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+width: 100%;
+padding: 13px;
+background: linear-gradient(135deg, rgba(104, 169, 255, 0.25), rgba(57, 136, 246, 0.15));
+backdrop-filter: var(--glass-blur);
+border: 1px solid rgba(130, 200, 255, 0.45);
+color: #d6e8ff;
+font-weight: 700;
+font-size: 12.5px;
+border-radius: 14px;
+transition: all 0.25s ease;
+}
+
+.btn-download-qris:hover {
+background: linear-gradient(135deg, rgba(104, 169, 255, 0.38), rgba(57, 136, 246, 0.28));
+color: white;
+border-color: rgba(165, 215, 255, 0.7);
+transform: translateY(-1px);
+}
+
+.btn-confirm-wa {
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 10px;
+width: 100%;
+padding: 14px;
+background: linear-gradient(135deg, rgba(52, 224, 116, 0.65) 0%, rgba(22, 168, 78, 0.5) 100%);
+backdrop-filter: var(--glass-blur);
+border: 1px solid rgba(130, 255, 178, 0.6);
+color: #ffffff;
+text-shadow: 0 1px 2px rgba(4, 34, 16, 0.5);
+font-weight: 800;
+font-size: 13px;
+border-radius: 14px;
+box-shadow: var(--glass-specular-top), var(--glass-specular-bottom), 0 10px 25px rgba(37, 211, 102, 0.35);
+transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-confirm-wa:hover {
+transform: translateY(-2px);
+background: linear-gradient(135deg, rgba(64, 234, 126, 0.78) 0%, rgba(28, 184, 88, 0.62) 100%);
+box-shadow: var(--glass-specular-top), 0 14px 30px rgba(37, 211, 102, 0.5);
+}
+
 /* HEADER */
 
 header{
@@ -389,14 +642,7 @@ font-family:'Space Grotesk',sans-serif;
 font-size:23px;
 font-weight:700;
 letter-spacing:-0.5px;
-}
-.logo-icon{
-width:40px;height:40px;
-display:grid;place-items:center;
-border-radius:13px;
-background:linear-gradient(135deg,#8ac5ff,#347de8);
-box-shadow:0 5px 22px #428fff55;
-font-size:21px;
+white-space:nowrap;
 }
 .nav-links{display:flex;gap:28px}
 .nav-links a{
@@ -674,13 +920,15 @@ box-shadow:0 0 0 3px #68a9ff14;
 .search-box input::placeholder{color:#70809b}
 .result-label{color:var(--muted);font-size:12px;align-self:center}
 
-/* Liquid Glass Filter Pills */
+/* Liquid Glass Filter Pills (Fixed Flexbox Shrinking Bug) */
 .filters{
 display:flex;gap:10px;overflow-x:auto;
 padding:2px 2px 18px;scrollbar-width:none;
+-webkit-overflow-scrolling:touch;
 }
 .filters::-webkit-scrollbar{display:none}
 .filter-btn{
+flex:0 0 auto;
 white-space:nowrap;padding:10px 18px;
 border-radius:30px;
 border:1px solid rgba(164, 204, 255, 0.18);
@@ -761,6 +1009,10 @@ min-height:43px;margin-bottom:8px;
 color:var(--muted);font-size:10px;
 line-height:1.7;min-height:34px;
 margin-bottom:13px;
+display:-webkit-box;
+-webkit-line-clamp:2;
+-webkit-box-orient:vertical;
+overflow:hidden;
 }
 .product-price-row{
 display:flex;align-items:center;
@@ -854,21 +1106,24 @@ color:var(--muted);font-size:11px;
 margin-top:10px;line-height:1.7;
 }
 
-/* Liquid Glass Footer Buttons */
+/* Liquid Glass Footer Buttons (Cleaned Redundant CSS) */
 .footer-links {
-display: flex !important;
-flex-direction: column !important;
-align-items: center !important; 
-width: 100% !important;
+display: flex;
+flex-direction: column;
+align-items: center;
+width: min(100%, 310px);
 }
 
 .wa-row {
-display: flex !important;
-gap: 10px !important;
-width: 100% !important;
-max-width: 310px !important; 
-margin: 0 auto 10px auto !important;
-box-sizing: border-box !important;
+display: flex;
+gap: 10px;
+width: 100%;
+margin-bottom: 10px;
+}
+
+.dot-green {
+color: var(--success);
+font-size: 10px;
 }
 
 .footer-contact{
@@ -891,7 +1146,7 @@ background:linear-gradient(135deg, rgba(104, 169, 255, 0.3), rgba(57, 136, 246, 
 border-color:rgba(165, 212, 255, 0.6);
 color:#ffffff;
 transform:translateY(-2px);
-box-shadow:var(--glass-specular-top), 0 10px 24px rgba(57, 136, 246, 0.28);
+box-shadow:var(--glass-specular-top), 0 10px 24px rgba(57, 136, 245, 0.28);
 }
 .footer-contact.channel{
 border-color:rgba(69, 214, 160, 0.32);
@@ -912,38 +1167,34 @@ justify-content: center;
 }
 
 .btn-tiktok {
-display: inline-flex !important;
-align-items: center !important;
-justify-content: center !important;
-width: 100% !important;
-max-width: 310px !important;    
-padding: 13px 20px !important;
-margin: 0 auto !important;      
-background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 15, 24, 0.72) 100%) !important;
-backdrop-filter: var(--glass-blur) !important;
--webkit-backdrop-filter: var(--glass-blur) !important;
-border: 1px solid rgba(255, 255, 255, 0.24) !important;
-border-radius: 14px !important;
-color: #fff !important;
-text-decoration: none !important;
-font-size: 12.5px !important;
-font-weight: 700 !important;
-transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1) !important;
-box-sizing: border-box !important;
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 100%;
+padding: 13px 20px;
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(12, 15, 24, 0.72) 100%);
+backdrop-filter: var(--glass-blur);
+-webkit-backdrop-filter: var(--glass-blur);
+border: 1px solid rgba(255, 255, 255, 0.24);
+border-radius: 14px;
+color: #fff;
+font-size: 12.5px;
+font-weight: 700;
+transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 box-shadow:
   var(--glass-specular-soft),
   -2px -2px 0px rgba(0, 242, 254, 0.8),
   2px 2px 0px rgba(254, 9, 121, 0.8),
-  0 8px 22px rgba(0, 0, 0, 0.35) !important;
+  0 8px 22px rgba(0, 0, 0, 0.35);
 }
 
 .btn-tiktok:hover {
-background: linear-gradient(135deg, rgba(254, 9, 121, 0.48), rgba(0, 242, 254, 0.25)) !important;
+background: linear-gradient(135deg, rgba(254, 9, 121, 0.48), rgba(0, 242, 254, 0.25));
 box-shadow:
   var(--glass-specular-top),
-  0 0 22px rgba(254, 9, 121, 0.55) !important;
-border-color: rgba(255, 160, 200, 0.65) !important;
-transform: translateY(-2px) !important;
+  0 0 22px rgba(254, 9, 121, 0.55);
+border-color: rgba(255, 160, 200, 0.65);
+transform: translateY(-2px);
 }
 
 .copyright{
@@ -1159,7 +1410,7 @@ flex-direction:column;align-items:flex-start;gap:20px;
 .hero{grid-template-columns:1fr;padding-top:60px;gap:45px}
 .hero h1{font-size:48px}
 .hero-image-wrap{max-width:520px;margin:auto;width:100%}
-.hero-card{left:10px}
+.hero-card{left:10px;max-width:calc(100% - 20px)}
 .features{grid-template-columns:1fr;margin-bottom:65px}
 .product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .product-image-wrap{height:145px}
@@ -1171,7 +1422,7 @@ flex-direction:column;align-items:flex-start;gap:20px;
 .catalog-tools{flex-direction:column}
 .trust-box{padding:25px;flex-direction:column;align-items:flex-start}
 .trust-box h2{font-size:23px}
-.footer-links{width:100%}
+.footer-links{width:100%;max-width:none}
 }
 @media(max-width:380px){
 .hero h1{font-size:41px}
@@ -1192,30 +1443,23 @@ transition-duration:.01ms!important;
 <body>
 
 <!-- GLOBAL SVG DEFINITIONS FOR PREMIUM VERIFIED BADGE -->
-<svg style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true">
+<svg style="position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;pointer-events:none" aria-hidden="true">
   <defs>
-    <!-- 3D Metallic/Crystal Blue Base Gradient -->
     <linearGradient id="stweakBadgeGrad" x1="15%" y1="10%" x2="85%" y2="90%">
       <stop offset="0%" stop-color="#8cd3ff"/>
       <stop offset="35%" stop-color="#29a3ff"/>
       <stop offset="75%" stop-color="#1778e8"/>
       <stop offset="100%" stop-color="#0d56b8"/>
     </linearGradient>
-
-    <!-- Specular Rim Stroke Gradient -->
     <linearGradient id="stweakBadgeRim" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.9"/>
       <stop offset="45%" stop-color="#9ad8ff" stop-opacity="0.45"/>
       <stop offset="100%" stop-color="#083b82" stop-opacity="0.7"/>
     </linearGradient>
-
-    <!-- Upper Crystal Dome Reflection -->
     <linearGradient id="stweakBadgeGloss" x1="50%" y1="0%" x2="50%" y2="100%">
       <stop offset="0%" stop-color="#ffffff" stop-opacity="0.52"/>
       <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
     </linearGradient>
-
-    <!-- Crisp Checkmark Relief Shadow -->
     <filter id="stweakCheckShadow" x="-20%" y="-20%" width="140%" height="140%">
       <feDropShadow dx="0" dy="1" stdDeviation="0.75" flood-color="#052759" flood-opacity="0.6"/>
     </filter>
@@ -1234,7 +1478,7 @@ transition-duration:.01ms!important;
 </div>
 
 <!-- WHATSAPP CHANNEL POPUP -->
-<div class="wa-popup-overlay" id="waPopup">
+<div class="wa-popup-overlay" id="waPopup" onclick="if(event.target===this)closeWAPopup()">
     <div class="wa-popup-card">
         <button class="wa-popup-close lg-sheen" onclick="closeWAPopup()" aria-label="Tutup">×</button>
         <div class="wa-popup-icon">
@@ -1246,6 +1490,58 @@ transition-duration:.01ms!important;
             <span>Gabung ke Channel WhatsApp</span> ↗
         </a>
         <button class="wa-popup-skip lg-sheen" onclick="closeWAPopup()">Nanti Saja</button>
+    </div>
+</div>
+
+<!-- CHECKOUT / QRIS PAYMENT MODAL -->
+<div class="checkout-modal-overlay" id="checkoutModalOverlay" onclick="if(event.target===this)closeCheckoutModal()">
+    <div class="checkout-modal-box">
+        <div class="checkout-modal-header">
+            <h3>Konfirmasi & Pembayaran QRIS</h3>
+            <button class="close-btn lg-sheen" onclick="closeCheckoutModal()">×</button>
+        </div>
+
+        <div class="checkout-summary-box">
+            <h4>Rincian Belanja Kamu</h4>
+            <ul class="checkout-item-list" id="checkoutItemList">
+                <!-- Diisi via JavaScript -->
+            </ul>
+            <div class="checkout-total-row">
+                <span>Total Pembayaran:</span>
+                <strong id="checkoutModalTotal">Rp0</strong>
+            </div>
+        </div>
+
+        <div class="qris-display-area">
+            <p>Silakan scan QRIS di bawah ini menggunakan aplikasi M-Banking atau E-Wallet (GoPay, DANA, OVO, BCA, dll):</p>
+            
+            <!-- Plakat QRIS dengan Nama Toko/Bos & QRIS Utuh -->
+            <div class="qris-plaque-card">
+                <div class="qris-merchant-info">
+                    <div class="qris-merchant-title">STWEAK STORE</div>
+                    <div class="qris-nmid">NMID : ID1026650859303 &bull; <span>A01</span></div>
+                </div>
+                <div class="qris-full-image-wrapper">
+                    <img id="qrisImage" src="https://cdn.rapidfile.cc/6AlE9viGW0/1796536017572.jpg" alt="QRIS Stweak Store" onerror="this.src='https://placehold.co/300x400/ffffff/080d19?text=QRIS+Stweak'">
+                </div>
+            </div>
+
+            <!-- Tombol Download QRIS -->
+            <button class="btn-download-qris lg-sheen" onclick="downloadQRISImage()">
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+                <span>Download Gambar QRIS</span>
+            </button>
+
+            <div class="qris-note">
+                💡 <strong>Penting:</strong> Setelah berhasil transfer, klik tombol konfirmasi di bawah untuk mengirim bukti dan rincian pesanan langsung ke WhatsApp CS kami.
+            </div>
+        </div>
+
+        <div class="checkout-action-buttons">
+            <button class="btn-confirm-wa lg-sheen" onclick="sendWhatsAppConfirmation()">
+                <span>Kirim Konfirmasi ke WhatsApp CS</span> ↗
+            </button>
+        </div>
     </div>
 </div>
 
@@ -1427,7 +1723,7 @@ Tingkatkan Pengalaman Terbaik Mu Disini.
 <span>Total Pembayaran</span>
 <strong id="cartSubtotal">Rp0</strong>
 </div>
-<button class="checkout-btn lg-sheen" onclick="checkout()">Checkout via WhatsApp ↗</button>
+<button class="checkout-btn lg-sheen" onclick="checkout()">Lanjut ke Pembayaran QRIS ↗</button>
 </div>
 </aside>
 
@@ -1459,6 +1755,9 @@ Tambahkan ke Keranjang +
 
 const STORE_NAME = "Stweak";
 const WHATSAPP_NUMBER = "6283163464229";
+
+// Link URL gambar QRIS
+const QRIS_IMAGE_URL = "https://cdn.rapidfile.cc/6AlE9viGW0/1796536017572.jpg";
 
 const defaultFeatureDescription =
 `
@@ -1870,7 +2169,7 @@ document.getElementById("overlay").classList.remove("active");
 document.body.style.overflow="";
 }
 
-/* CHECKOUT */
+/* CHECKOUT & MODAL QRIS */
 
 function checkout(){
 if(cart.length===0){
@@ -1878,23 +2177,75 @@ showToast("Keranjang masih kosong");
 return;
 }
 
-let total=0;
-let message=`Halo ${STORE_NAME}, saya ingin melakukan pemesanan:\n\n`;
+closeCart();
 
-cart.forEach((item,index)=>{
-const subtotal=item.price*item.quantity;
-total+=subtotal;
-message+= `${index+1}. ${item.name}\n`+
-`Jumlah: ${item.quantity}\n`+
-`Harga: ${formatRupiah(item.price)}\n`+
-`Subtotal: ${formatRupiah(subtotal)}\n\n`;
+const itemListEl = document.getElementById("checkoutItemList");
+itemListEl.innerHTML = "";
+let total = 0;
+
+cart.forEach((item) => {
+const subtotal = item.price * item.quantity;
+total += subtotal;
+const li = document.createElement("li");
+li.innerHTML = `<span>${item.name} (x${item.quantity})</span> <span>${formatRupiah(subtotal)}</span>`;
+itemListEl.appendChild(li);
 });
 
-message+= `Total: ${formatRupiah(total)}\n\n`+
-`Tolong berikan Qris untuk pemesanan ini.\n\nTerima kasih.`;
+document.getElementById("checkoutModalTotal").textContent = formatRupiah(total);
+document.getElementById("qrisImage").src = QRIS_IMAGE_URL;
 
-const url="https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message);
-window.open(url,"_blank");
+document.getElementById("checkoutModalOverlay").classList.add("active");
+document.body.style.overflow = "hidden";
+}
+
+function closeCheckoutModal(){
+document.getElementById("checkoutModalOverlay").classList.remove("active");
+document.body.style.overflow = "";
+}
+
+/* FITUR DOWNLOAD QRIS */
+function downloadQRISImage(){
+const imageURL = QRIS_IMAGE_URL;
+const fileName = "QRIS-Stweak-Store.jpg";
+
+fetch(imageURL)
+  .then(response => response.blob())
+  .then(blob => {
+    const blobUrl = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = blobUrl;
+    a.download = fileName;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(blobUrl);
+    showToast("Berhasil mendownload gambar QRIS!");
+  })
+  .catch(() => {
+    window.open(imageURL, "_blank");
+    showToast("Membuka gambar QRIS di tab baru untuk disimpan.");
+  });
+}
+
+function sendWhatsAppConfirmation(){
+let total = 0;
+let message = `Halo ${STORE_NAME}, saya ingin konfirmasi pembayaran untuk pesanan berikut:\n\n`;
+
+cart.forEach((item, index) => {
+const subtotal = item.price * item.quantity;
+total += subtotal;
+message += `${index + 1}. *${item.name}*\n` +
+`• Jumlah: ${item.quantity}\n` +
+`• Harga: ${formatRupiah(item.price)}\n` +
+`• Subtotal: ${formatRupiah(subtotal)}\n\n`;
+});
+
+message += `*Total Harga:* ${formatRupiah(total)}\n\n` +
+`Tolong periksa pembayaran ini. Bukti transfer sudah saya siapkan/kirimkan. Terima kasih!`;
+
+const url = "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+window.open(url, "_blank");
+closeCheckoutModal();
 }
 
 /* NOTIFIKASI */
@@ -1938,7 +2289,6 @@ const preloader = document.getElementById("preloader");
 setTimeout(() => {
 preloader.classList.add("fade-out");
 
-// Munculkan Pop-up WhatsApp Channel setelah preloader selesai
 setTimeout(() => {
 document.getElementById("waPopup").classList.add("active");
 }, 400);
@@ -1956,6 +2306,7 @@ if(event.key==="Escape"){
 closeCart();
 closeDetail();
 closeWAPopup();
+closeCheckoutModal();
 }
 });
 
@@ -1967,4 +2318,4 @@ updateCart();
 
 </script>
 </body>
-    </html>
+</html>
